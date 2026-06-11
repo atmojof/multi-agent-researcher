@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResearchFlow AI - Autonomous Multi-Agent Workspace</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Agent Panel -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-network-wired logo-glow-icon"></i>
+                    <span>ResearchFlow <span class="highlight">AI</span></span>
+                </div>
+                
+                <div class="db-status">
+                    <span class="status-indicator offline" id="status-ollama"></span>
+                    <span class="status-text" id="status-ollama-text">Ollama (Offline)</span>
+                </div>
+            </div>
+
+            <!-- Agent Roster accordion -->
+            <div class="agent-roster-section">
+                <div class="section-title">
+                    <i class="fa-solid fa-users-gear"></i> Active AI Agents
+                </div>
+                
+                <div class="agent-list">
+                    <div class="agent-card" id="agent-supervisor">
+                        <div class="agent-avatar supervisor">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <div class="agent-info">
+                            <div class="agent-name">Supervisor</div>
+                            <div class="agent-role">Orchestrates workflows</div>
+                        </div>
+                        <span class="agent-pulse-dot"></span>
+                    </div>
+
+                    <div class="agent-card" id="agent-researcher">
+                        <div class="agent-avatar researcher">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <div class="agent-info">
+                            <div class="agent-name">Researcher</div>
+                            <div class="agent-role">Collects facts & citations</div>
+                        </div>
+                        <span class="agent-pulse-dot"></span>
+                    </div>
+
+                    <div class="agent-card" id="agent-planner">
+                        <div class="agent-avatar planner">
+                            <i class="fa-solid fa-folder-tree"></i>
+                        </div>
+                        <div class="agent-info">
+                            <div class="agent-name">Planner</div>
+                            <div class="agent-role">Structures report outlines</div>
+                        </div>
+                        <span class="agent-pulse-dot"></span>
+                    </div>
+
+                    <div class="agent-card" id="agent-writer">
+                        <div class="agent-avatar writer">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <div class="agent-info">
+                            <div class="agent-name">Writer</div>
+                            <div class="agent-role">Expands chapters draft</div>
+                        </div>
+                        <span class="agent-pulse-dot"></span>
+                    </div>
+
+                    <div class="agent-card" id="agent-editor">
+                        <div class="agent-avatar editor">
+                            <i class="fa-solid fa-spell-check"></i>
+                        </div>
+                        <div class="agent-info">
+                            <div class="agent-name">Editor</div>
+                            <div class="agent-role">Finalizes & fact-checks</div>
+                        </div>
+                        <span class="agent-pulse-dot"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="suggestions-section">
+                <div class="section-title"><i class="fa-solid fa-tags"></i> Topics Catalog</div>
+                <div class="suggestion-pills">
+                    <button class="suggestion-pill" data-topic="Future of Quantum Computing">
+                        Quantum Computing
+                    </button>
+                    <button class="suggestion-pill" data-topic="SaaS Business Models in 2026">
+                        SaaS Models 2026
+                    </button>
+                    <button class="suggestion-pill" data-topic="Impact of Generative AI on Education">
+                        GenAI in Education
+                    </button>
+                    <button class="suggestion-pill" data-topic="Global Climate Risk Analytics">
+                        Climate Analytics
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <span>ResearchFlow Engine v1.0.0</span>
+                <span>Ollama + Persona Routing</span>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Workspace header -->
+            <header class="app-header">
+                <div class="header-title">
+                    <h1>Autonomous Multi-Agent Workspace</h1>
+                    <p class="subtitle">Assign a research topic and watch a team of specialized AI agents collaborate to generate reports</p>
+                </div>
+            </header>
+
+            <!-- Search Console -->
+            <section class="search-section">
+                <form id="research-form" class="research-form">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-terminal prompt-icon"></i>
+                        <input type="text" id="topic-input" placeholder="Enter target research topic (e.g. 'Future of Quantum Computing')..." required autocomplete="off">
+                        <button type="button" id="clear-input" class="clear-btn" style="display: none;">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-glow">
+                        <span>Begin Autonomous Loop</span> <i class="fa-solid fa-play"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Dialogue & Preview Workspace -->
+            <section class="workspace-panels" id="workspace-panels" style="display: none;">
+                <!-- Left: Agent Collaboration Board -->
+                <div class="panel-dialogues">
+                    <div class="card board-card">
+                        <div class="card-header">
+                            <span class="card-title"><i class="fa-solid fa-comments"></i> Agent Dialogue Board</span>
+                            <span class="badge badge-success" id="state-badge">Idle</span>
+                        </div>
+                        <div class="card-body dialogue-board" id="dialogue-board">
+                            <!-- Live agent communication bubbles loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Report Preview Canvas -->
+                <div class="panel-report">
+                    <div class="card report-card">
+                        <div class="card-header">
+                            <span class="card-title"><i class="fa-solid fa-file-signature"></i> Research Study Preview</span>
+                            <div class="tab-selectors">
+                                <button class="v-tab active" data-tab="preview-tab"><i class="fa-solid fa-eye"></i> Preview</button>
+                                <button class="v-tab" data-tab="stats-tab"><i class="fa-solid fa-chart-column"></i> Agent Stats</button>
+                            </div>
+                        </div>
+                        <div class="card-body report-body">
+                            <!-- Preview Pane -->
+                            <div id="preview-tab" class="tab-pane active">
+                                <div class="markdown-content" id="report-markup">
+                                    <!-- Rendered report markdown -->
+                                </div>
+                            </div>
+                            
+                            <!-- Stats Pane -->
+                            <div id="stats-tab" class="tab-pane">
+                                <div class="stats-grid">
+                                    <div class="stat-box">
+                                        <div class="stat-val" id="stat-researcher">0</div>
+                                        <div class="stat-lbl">Researcher Tokens</div>
+                                    </div>
+                                    <div class="stat-box">
+                                        <div class="stat-val" id="stat-planner">0</div>
+                                        <div class="stat-lbl">Planner Tokens</div>
+                                    </div>
+                                    <div class="stat-box">
+                                        <div class="stat-val" id="stat-writer">0</div>
+                                        <div class="stat-lbl">Writer Tokens</div>
+                                    </div>
+                                    <div class="stat-box">
+                                        <div class="stat-val" id="stat-editor">0</div>
+                                        <div class="stat-lbl">Editor Tokens</div>
+                                    </div>
+                                    <div class="stat-box total-box">
+                                        <div class="stat-val" id="stat-total">0</div>
+                                        <div class="stat-lbl">Total Estimated Tokens</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer report-footer">
+                            <button id="download-report-btn" class="btn btn-secondary btn-sm">
+                                <i class="fa-solid fa-download"></i> Download Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script file -->
+    <script src="app.js"></script>
+</body>
+</html>
